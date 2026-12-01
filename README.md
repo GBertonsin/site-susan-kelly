@@ -14,7 +14,7 @@ do que o processo manual atual (WhatsApp + Google Drive).
 - Site institucional estático (HTML/CSS/JS), com as seções Início, Sobre,
   Portfólio da Susan, Cursos, Galeria dos alunos, Agendamento e Contato.
 - Agendamento de aulas via **Agenda de Compromissos do Google Calendar**,
-  embutida na página (hoje aponta para a agenda de testes do desenvolvedor; a agenda real da Susan entra depois dos testes T02 e T03).
+  embutida na página (hoje aponta para a agenda de testes do desenvolvedor; a troca pela agenda real da Susan é a etapa da publicação final, feita por ela ou com ela presente, seguida de uma rodada de teste).
 - Botão de confirmação via WhatsApp (`wa.me`) como reforço opcional.
 - Publicação na Hostinger por envio manual dos arquivos (ver "Publicação"); o deploy automático por Git não foi configurado.
 
@@ -34,7 +34,11 @@ separadamente à disciplina).
 ├── favicon.svg         # ícone do site (símbolo da marca)
 ├── tests/
 │   ├── t04_chromium.py        # teste T04 parcial: navegação, imagens e contraste
-│   └── t05_responsividade.py  # teste T05 (360 a 1920 px)
+│   ├── t05_responsividade.py  # teste T05 (360 a 1920 px)
+│   ├── t06_privacidade.py     # teste T06: dados pessoais no código
+│   └── checklist_manutenibilidade.py  # checklist C1, C2 e C4
+├── docs/
+│   └── registro-rodadas-t02-t03.md    # modelo de registro por rodada (T02/T03)
 ├── assets/
 │   ├── img/            # imagens do portfólio e da galeria de alunos
 │   └── logo/           # logotipos da marca em SVG
@@ -135,6 +139,18 @@ exatamente os 5 itens listados.
 
 Ao resolver uma pendência, remova o comentário `TODO` correspondente e a linha
 da tabela no mesmo commit.
+
+## Como executar a revisão de privacidade (T06) e o checklist de manutenibilidade
+
+```
+python3 tests/t06_privacidade.py
+python3 tests/checklist_manutenibilidade.py
+```
+
+O primeiro confere que o código não grava nem envia dados do visitante e lista
+os recursos externos carregados. O segundo verifica os itens C1, C2 e C4; o C3
+é lido manualmente e o C5 exige um voluntário que não participou do projeto.
+Os testes T02 e T03 usam o modelo `docs/registro-rodadas-t02-t03.md`.
 
 ## Como alterar o conteúdo
 
